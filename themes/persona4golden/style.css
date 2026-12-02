@@ -1,0 +1,487 @@
+/* ========================================================
+   KY-Poni - Persona 4 Golden Theme (Asset-First)
+   - 13 irisan PNG asli dari PhotoCraft (p4g_*.png)
+   - Pita kuning (#F6EE0E) + oranye gradien miring utuh di atas
+   - 9-slice 3-kolom kotak zaitun-coklat + ekor kanan-bawah flush
+   - Ikon advance oranye pojok kanan bawah terkunci 1:1
+   - Noto Serif (.ttf lokal, tanpa font internet)
+   - Aturan First-Name (potong semua pemisah) di renderer.js
+
+   CATATAN KONTRAK: tema ini TIDAK mendeklarasikan aturan transisi masuk
+   maupun keluar apa pun pada `.chat-entry`. Seluruh transisi masuk/keluar
+   dikelola oleh `overlay_transitions.css` milik core (v1.3.1+). Blok
+   `#chat-canvas` / `#chat-flow` di bawah adalah jaring kompatibilitas
+   untuk biner v1.4.0/v1.4.1 dan nilainya identik dengan `overlay_layout.css`.
+   ======================================================== */
+
+@font-face {
+  font-family: 'Noto Serif';
+  src: url('/themes/persona4golden/assets/fonts/NotoSerif-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Serif';
+  src: url('/themes/persona4golden/assets/fonts/NotoSerif-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --p4g-yellow: #F6EE0E;
+  --p4g-orange: #FBB016;
+  --p4g-brown-edge: #635532;
+  --p4g-brown-mid: #917C4C;
+  --p4g-name-ink: #2D1B08;
+  --p4g-text: #FFFFFF;
+  --p4g-sc-gold: #FFE066;
+  --p4g-sc-ink: #2B1B06;
+  --p4g-member-bg: #15803D;
+  --msg-font-family: 'Noto Serif', Georgia, serif;
+  --msg-font-size: 16px;
+  --msg-font-color: #FFFFFF;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: transparent !important;
+  color: var(--p4g-text);
+  font-family: 'Noto Serif', Georgia, serif;
+}
+
+/* ========================================================
+   OBS Canvas (Viewport Window) + Corner Anchors — kompatibilitas
+   --------------------------------------------------------
+   `#chat-canvas` SELALU `flex-direction: column` di kedua mode;
+   hanya `#chat-flow` yang menjadi baris di mode horizontal.
+   ======================================================== */
+
+#chat-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  box-sizing: border-box;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#chat-canvas.pos-bottom-left {
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+#chat-canvas.pos-bottom-right {
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+#chat-canvas.pos-top-left {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+#chat-canvas.pos-top-right {
+  justify-content: flex-start;
+  align-items: flex-end;
+}
+
+/* ========================================================
+   Chat Flow Stack (scaled from the active anchor corner)
+   ======================================================== */
+
+#chat-flow {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
+  pointer-events: none;
+  transform: scale(var(--overlay-scale, 1));
+  will-change: transform;
+}
+
+#chat-canvas.pos-bottom-left #chat-flow {
+  transform-origin: bottom left;
+  align-items: flex-start;
+}
+#chat-canvas.pos-bottom-right #chat-flow {
+  transform-origin: bottom right;
+  align-items: flex-end;
+}
+#chat-canvas.pos-top-left #chat-flow {
+  transform-origin: top left;
+  align-items: flex-start;
+}
+#chat-canvas.pos-top-right #chat-flow {
+  transform-origin: top right;
+  align-items: flex-end;
+}
+
+/* ========================================================
+   Horizontal Layout (flow berjalan ke samping)
+   ======================================================== */
+
+#chat-canvas.layout-horizontal {
+  overflow-x: hidden;
+}
+
+#chat-canvas.layout-horizontal #chat-flow {
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 16px;
+  max-width: 100%;
+}
+
+#chat-canvas.layout-horizontal.pos-top-left #chat-flow,
+#chat-canvas.layout-horizontal.pos-top-right #chat-flow {
+  align-items: flex-start;
+}
+
+#chat-canvas.layout-horizontal.pos-bottom-left #chat-flow,
+#chat-canvas.layout-horizontal.pos-top-left #chat-flow {
+  justify-content: flex-start;
+}
+
+#chat-canvas.layout-horizontal.pos-bottom-right #chat-flow,
+#chat-canvas.layout-horizontal.pos-top-right #chat-flow {
+  justify-content: flex-end;
+}
+
+#chat-canvas.layout-horizontal .chat-entry {
+  flex-shrink: 0 !important;
+  width: 512px !important;
+  max-width: 512px !important;
+}
+
+/* ========================================================
+   Chat Entry — 4-Tier Dynamic Width + Ruang Ornamen
+   padding-top: ruang pita kuning-oranye atas (42-46px)
+   padding-right: ruang ekor kanan (+12px)
+   padding-bottom: ruang ekor kanan-bawah (+6px)
+   ======================================================== */
+
+.chat-entry {
+  position: relative;
+  flex-shrink: 0;
+  width: 472px;
+  max-width: 100%;
+  margin: 0;
+  padding: 42px 12px 6px 0;
+  pointer-events: none;
+}
+
+.chat-entry.tier-1 {
+  width: 472px;
+  max-width: 100%;
+}
+.chat-entry.tier-2 {
+  width: 552px;
+  max-width: 100%;
+}
+.chat-entry.tier-3 {
+  width: 632px;
+  max-width: 100%;
+  padding-top: 44px;
+}
+.chat-entry.tier-4 {
+  width: 692px;
+  max-width: 100%;
+  padding-top: 46px;
+}
+
+/* ========================================================
+   Dialogue Box Container (Asset-First 9-Slice + Ornamen)
+   ======================================================== */
+
+.p4g-dialogue-box {
+  position: relative;
+  width: 100%;
+  min-height: 88px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(3px 5px 0px rgba(24, 18, 8, 0.72));
+}
+
+.chat-entry.tier-2 .p4g-dialogue-box {
+  min-height: 98px;
+}
+.chat-entry.tier-3 .p4g-dialogue-box {
+  min-height: 112px;
+}
+.chat-entry.tier-4 .p4g-dialogue-box {
+  min-height: 128px;
+}
+
+/* ========================================================
+   Layer 1 (BELAKANG): Pita Kuning-Oranye Atas + Ekor Kanan-Bawah
+   ======================================================== */
+
+.p4g-top-bars {
+  position: absolute;
+  left: 0;
+  top: -42px;
+  width: 86.25%;
+  height: 44px;
+  z-index: 1;
+  pointer-events: none;
+  background: url('/themes/persona4golden/assets/slices/p4g_top_bars.png') no-repeat left top / 100% 100%;
+}
+
+.chat-entry.tier-3 .p4g-top-bars {
+  top: -44px;
+  height: 46px;
+}
+
+.chat-entry.tier-4 .p4g-top-bars {
+  top: -46px;
+  height: 48px;
+}
+
+.p4g-right-ornament {
+  position: absolute;
+  right: -12px;
+  top: 5.5%;
+  bottom: -1px;
+  width: 15px;
+  z-index: 1;
+  pointer-events: none;
+  background: url('/themes/persona4golden/assets/slices/p4g_right_edge.png') no-repeat right top / 100% 100%;
+}
+
+.p4g-br-ornament {
+  position: absolute;
+  right: -12px;
+  bottom: -5px;
+  width: 146px;
+  height: 8px;
+  z-index: 1;
+  pointer-events: none;
+  background: url('/themes/persona4golden/assets/slices/p4g_br_corner_ornament.png') no-repeat right bottom / 100% 100%;
+}
+
+/* ========================================================
+   Layer 2 (TENGAH): 9-Slice 3-Kolom Kotak Zaitun-Coklat
+   ======================================================== */
+
+.p4g-box-skin {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  pointer-events: none;
+}
+
+.p4g-col {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.p4g-col-left,
+.p4g-col-right {
+  width: 14px;
+  flex-shrink: 0;
+}
+
+.p4g-col-mid {
+  flex: 1;
+  min-width: 0;
+  margin: 0 -1px;
+}
+
+.p4g-sl-tl {
+  height: 14px;
+  flex-shrink: 0;
+  background: url('/themes/persona4golden/assets/slices/p4g_box_tl.png') no-repeat left top / 100% 100%;
+}
+.p4g-sl-ml {
+  flex: 1;
+  margin: -1px 0;
+  background: url('/themes/persona4golden/assets/slices/p4g_box_ml.png') no-repeat left top / 100% 100%;
+}
+.p4g-sl-bl {
+  height: 14px;
+  flex-shrink: 0;
+  background: url('/themes/persona4golden/assets/slices/p4g_box_bl.png') no-repeat left bottom / 100% 100%;
+}
+
+.p4g-sl-tm {
+  height: 14px;
+  flex-shrink: 0;
+  background: url('/themes/persona4golden/assets/slices/p4g_box_tm.png') no-repeat center top / 100% 100%;
+}
+.p4g-sl-mc {
+  flex: 1;
+  margin: -1px 0;
+  background: url('/themes/persona4golden/assets/slices/p4g_box_mc.png') no-repeat center center / 100% 100%;
+}
+.p4g-sl-bm {
+  height: 14px;
+  flex-shrink: 0;
+  background: url('/themes/persona4golden/assets/slices/p4g_box_bm.png') no-repeat center bottom / 100% 100%;
+}
+
+.p4g-sl-tr {
+  height: 14px;
+  flex-shrink: 0;
+  background: url('/themes/persona4golden/assets/slices/p4g_box_tr.png') no-repeat right top / 100% 100%;
+}
+.p4g-sl-mr {
+  flex: 1;
+  margin: -1px 0;
+  background: url('/themes/persona4golden/assets/slices/p4g_box_mr.png') no-repeat right top / 100% 100%;
+}
+.p4g-sl-br {
+  height: 14px;
+  flex-shrink: 0;
+  background: url('/themes/persona4golden/assets/slices/p4g_box_br.png') no-repeat right bottom / 100% 100%;
+}
+
+/* Super Chat: garis aksen emas tipis di tepi atas kotak coklat */
+.p4g-sc-accent {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 6px;
+  right: 6px;
+  height: 3px;
+  border-radius: 1px;
+  background: var(--p4g-sc-gold);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.chat-entry.is-superchat .p4g-sc-accent {
+  display: block;
+}
+
+/* ========================================================
+   Layer 3 (DEPAN): Nameplate First-Name + Badge + Pesan + Ikon
+   ======================================================== */
+
+.p4g-nameplate {
+  position: absolute;
+  left: 20px;
+  bottom: calc(100% + 2px);
+  max-width: 145px;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.p4g-author-name {
+  display: block;
+  max-width: 100%;
+  color: var(--p4g-name-ink);
+  font-family: 'Noto Serif', Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-entry.tier-3 .p4g-author-name,
+.chat-entry.tier-4 .p4g-author-name {
+  font-size: 17px;
+}
+
+/* Badge State (NEW MEMBER / SUPER CHAT) — menunggang tepi kanan atas kotak */
+.p4g-badge {
+  position: absolute;
+  right: 14px;
+  top: -12px;
+  z-index: 6;
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.p4g-badge-member {
+  background: var(--p4g-member-bg);
+  color: #FFFFFF;
+  border: 1.5px solid #4ADE80;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.p4g-badge-superchat {
+  background: var(--p4g-sc-gold);
+  color: var(--p4g-sc-ink);
+  border: 1.5px solid #B45309;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Area Pesan Dialog — rata tengah vertikal, aman dari ikon advance */
+.p4g-message-box {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  min-height: 88px;
+  box-sizing: border-box;
+  padding: 18px 46px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.chat-entry.tier-2 .p4g-message-box {
+  min-height: 98px;
+}
+.chat-entry.tier-3 .p4g-message-box {
+  min-height: 112px;
+}
+.chat-entry.tier-4 .p4g-message-box {
+  min-height: 128px;
+}
+
+.p4g-message-text {
+  width: 100%;
+  color: var(--msg-font-color, #FFFFFF);
+  font-family: var(--msg-font-family, 'Noto Serif', Georgia, serif);
+  font-size: var(--msg-font-size, 16px);
+  font-weight: 400;
+  line-height: 1.38;
+  word-break: break-word;
+  white-space: pre-wrap;
+  text-shadow: 1.5px 2px 0px rgba(30, 20, 8, 0.78);
+}
+
+/* Ikon Advance Bulat Oranye Pojok Kanan Bawah — Terkunci 1:1 */
+.p4g-advance-icon {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  width: 28px;
+  height: 29px;
+  z-index: 4;
+  pointer-events: none;
+  background: url('/themes/persona4golden/assets/slices/p4g_advance_icon.png') no-repeat center / contain;
+}

@@ -1,0 +1,22 @@
+{
+  "id": "persona4golden",
+  "name": "Persona 4 Golden",
+  "version": "1.0.0",
+  "author": "Milkyponi",
+  "previewColor": "#FBB016",
+  "downloadUrl": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/dist/persona4golden.zip",
+  "previewImage": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/previews/persona4golden.png",
+  "tags": ["JRPG", "Persona", "Asset-First", "Serif"],
+  "presets": {
+    "fontFamily": "Noto Serif",
+    "fontSize": 16,
+    "textColor": "#FFFFFF",
+    "recommendedLayout": "vertical"
+  },
+  "fonts": [
+    {
+      "name": "Noto Serif",
+      "label": "Noto Serif (Persona 4 Golden)"
+    }
+  ]
+}
