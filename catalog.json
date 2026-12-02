@@ -1,6 +1,6 @@
 {
-  "version": "1.2.0",
-  "updatedAt": "2026-11-25",
+  "version": "1.3.0",
+  "updatedAt": "2026-12-02",
   "repository": "https://github.com/Milkyponi/ky-poni-themes",
   "themes": [
     {
@@ -130,6 +130,28 @@
         {
           "name": "Liberation Sans",
           "label": "Liberation Sans (Among Us Chat)"
+        }
+      ]
+    },
+    {
+      "id": "persona4golden",
+      "name": "Persona 4 Golden",
+      "version": "1.0.0",
+      "author": "Milkyponi",
+      "previewColor": "#FBB016",
+      "downloadUrl": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/dist/persona4golden.zip",
+      "previewImage": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/previews/persona4golden.png",
+      "tags": ["JRPG", "Persona", "Asset-First", "Serif"],
+      "presets": {
+        "fontFamily": "Noto Serif",
+        "fontSize": 16,
+        "textColor": "#FFFFFF",
+        "recommendedLayout": "vertical"
+      },
+      "fonts": [
+        {
+          "name": "Noto Serif",
+          "label": "Noto Serif (Persona 4 Golden)"
         }
       ]
     }
