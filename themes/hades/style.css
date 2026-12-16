@@ -1,0 +1,381 @@
+/* ========================================================
+   KY-Poni - Hades Underworld Theme (Asset-First)
+   - 9-Slice 3-Kolom PNG asli (hades_*.png, despill & alpha-hardened)
+   - Font resmi Hades lokal (.ttf, tanpa font internet):
+     Caesar Dressing (Nama), Alegreya Sans SC (Kasta), Alegreya Sans (Dialog)
+   - 5 Kasta Underworld otomatis (Super Chat / Owner / Mod / Member / Regular)
+   - Kontrak core: tanpa transisi kustom pada `.chat-entry`
+   ======================================================== */
+
+@font-face {
+  font-family: 'Caesar Dressing';
+  src: url('/themes/hades/assets/fonts/CaesarDressing-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya Sans SC';
+  src: url('/themes/hades/assets/fonts/AlegreyaSansSC-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya Sans';
+  src: url('/themes/hades/assets/fonts/AlegreyaSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya Sans';
+  src: url('/themes/hades/assets/fonts/AlegreyaSans-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya Sans';
+  src: url('/themes/hades/assets/fonts/AlegreyaSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --hades-parchment: #E3DEDA;
+  --hades-ink: #1C1815;
+  --hades-name: #F2EFE9;
+  --hades-caste-viewer: #C87A52;
+  --hades-caste-member: #6EE7A8;
+  --hades-caste-superchat: #FFD859;
+  --hades-caste-mod: #7CC8FF;
+  --hades-caste-owner: #FF6B4A;
+  --msg-font-family: 'Alegreya Sans', sans-serif;
+  --msg-font-size: 16px;
+  --msg-font-color: #1C1815;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: transparent !important;
+  color: var(--hades-ink);
+  font-family: 'Alegreya Sans', sans-serif;
+}
+
+/* ========================================================
+   OBS Canvas + 4-Corner Anchors (kompatibilitas core v1.4.2+)
+   ======================================================== */
+
+#chat-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  box-sizing: border-box;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#chat-canvas.pos-bottom-left { justify-content: flex-end; align-items: flex-start; }
+#chat-canvas.pos-bottom-right { justify-content: flex-end; align-items: flex-end; }
+#chat-canvas.pos-top-left { justify-content: flex-start; align-items: flex-start; }
+#chat-canvas.pos-top-right { justify-content: flex-start; align-items: flex-end; }
+
+#chat-flow {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  pointer-events: none;
+  transform: scale(var(--overlay-scale, 1));
+  will-change: transform;
+}
+
+#chat-canvas.pos-bottom-left #chat-flow { transform-origin: bottom left; align-items: flex-start; }
+#chat-canvas.pos-bottom-right #chat-flow { transform-origin: bottom right; align-items: flex-end; }
+#chat-canvas.pos-top-left #chat-flow { transform-origin: top left; align-items: flex-start; }
+#chat-canvas.pos-top-right #chat-flow { transform-origin: top right; align-items: flex-end; }
+
+#chat-canvas.layout-horizontal { overflow-x: hidden; }
+#chat-canvas.layout-horizontal #chat-flow {
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 16px;
+  max-width: 100%;
+}
+#chat-canvas.layout-horizontal.pos-top-left #chat-flow,
+#chat-canvas.layout-horizontal.pos-top-right #chat-flow { align-items: flex-start; }
+#chat-canvas.layout-horizontal.pos-bottom-left #chat-flow,
+#chat-canvas.layout-horizontal.pos-top-left #chat-flow { justify-content: flex-start; }
+#chat-canvas.layout-horizontal.pos-bottom-right #chat-flow,
+#chat-canvas.layout-horizontal.pos-top-right #chat-flow { justify-content: flex-end; }
+
+#chat-canvas.layout-horizontal .chat-entry {
+  flex-shrink: 0 !important;
+  width: 500px !important;
+  max-width: 500px !important;
+}
+
+/* ========================================================
+   Chat Entry — 4-Tier Dynamic Width
+   ======================================================== */
+
+.chat-entry {
+  position: relative;
+  flex-shrink: 0;
+  width: 480px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.chat-entry.tier-1 { width: 480px; max-width: 100%; }
+.chat-entry.tier-2 { width: 540px; max-width: 100%; }
+.chat-entry.tier-3 { width: 620px; max-width: 100%; }
+.chat-entry.tier-4 { width: 680px; max-width: 100%; }
+
+/* ========================================================
+   Dialogue Box Container & 9-Slice 3-Column Skin
+   ======================================================== */
+
+.hades-dialogue-box {
+  position: relative;
+  width: 100%;
+  min-height: 231px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(3px 5px 0px rgba(14, 10, 8, 0.78));
+}
+
+.hades-box-skin {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  pointer-events: none;
+}
+
+.hades-col {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.hades-col-left {
+  width: 245px;
+  flex-shrink: 0;
+}
+
+.hades-col-mid {
+  flex: 1;
+  min-width: 0;
+  margin: 0 -1px;
+}
+
+.hades-col-right {
+  width: 95px;
+  flex-shrink: 0;
+}
+
+.hades-sl-tl {
+  height: 119px;
+  flex-shrink: 0;
+  background: url('/themes/hades/assets/slices/hades_tl.png') no-repeat left top / 100% 100%;
+}
+.hades-sl-ml {
+  flex: 1;
+  margin: -1px 0;
+  background: url('/themes/hades/assets/slices/hades_ml.png') no-repeat left center / 100% 100%;
+}
+.hades-sl-bl {
+  height: 47px;
+  flex-shrink: 0;
+  background: url('/themes/hades/assets/slices/hades_bl.png') no-repeat left bottom / 100% 100%;
+}
+
+.hades-sl-tm {
+  height: 119px;
+  flex-shrink: 0;
+  background: url('/themes/hades/assets/slices/hades_tm.png') no-repeat center top / 100% 100%;
+}
+.hades-sl-mc {
+  flex: 1;
+  margin: -1px 0;
+  background: url('/themes/hades/assets/slices/hades_mc.png') no-repeat center center / 100% 100%;
+}
+.hades-sl-bm {
+  height: 47px;
+  flex-shrink: 0;
+  background: url('/themes/hades/assets/slices/hades_bm.png') no-repeat center bottom / 100% 100%;
+}
+
+.hades-sl-tr {
+  height: 119px;
+  flex-shrink: 0;
+  background: url('/themes/hades/assets/slices/hades_tr.png') no-repeat right top / 100% 100%;
+}
+.hades-sl-mr {
+  flex: 1;
+  margin: -1px 0;
+  background: url('/themes/hades/assets/slices/hades_mr.png') no-repeat right center / 100% 100%;
+}
+.hades-sl-br {
+  height: 47px;
+  flex-shrink: 0;
+  background: url('/themes/hades/assets/slices/hades_br.png') no-repeat right bottom / 100% 100%;
+}
+
+/* ========================================================
+   Nameplate (Locked center_y = 76.0px)
+   ======================================================== */
+
+.hades-nameplate {
+  position: absolute;
+  left: 52px;
+  top: 52px;
+  width: 152px;
+  height: 48px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.hades-author-name {
+  font-family: 'Caesar Dressing', Georgia, serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.02;
+  color: var(--hades-name);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hades-author-name.is-name-md {
+  font-size: 16px;
+}
+
+.hades-author-name.is-name-lg {
+  font-size: 14px;
+}
+
+.hades-caste-title {
+  font-family: 'Alegreya Sans SC', 'Alegreya Sans', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 1px;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.78);
+}
+
+.hades-caste-title.caste-viewer { color: var(--hades-caste-viewer); }
+.hades-caste-title.caste-member { color: var(--hades-caste-member); }
+.hades-caste-title.caste-superchat { color: var(--hades-caste-superchat); }
+.hades-caste-title.caste-mod { color: var(--hades-caste-mod); }
+.hades-caste-title.caste-owner { color: var(--hades-caste-owner); }
+
+/* ========================================================
+   State Pills (Super Chat & New Member)
+   ======================================================== */
+
+.hades-state-pill {
+  position: absolute;
+  left: 250px;
+  top: 42px;
+  height: 22px;
+  padding: 0 10px;
+  z-index: 3;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  max-width: calc(100% - 296px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.hades-pill-superchat {
+  background: #FFD859;
+  color: #1C1815;
+  border: 1.5px solid #5C4300;
+  font-family: 'Alegreya Sans', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.hades-pill-member {
+  background: #15803D;
+  color: #FFFFFF;
+  border: 1px solid #6EE7A8;
+  font-family: 'Alegreya Sans SC', 'Alegreya Sans', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+/* ========================================================
+   Message Body (Centered Vertical Anchor)
+   ======================================================== */
+
+.hades-message-box {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 231px;
+  padding: 110px 44px 38px 66px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.hades-message-text {
+  font-family: var(--msg-font-family, 'Alegreya Sans', sans-serif);
+  font-size: var(--msg-font-size, 16px);
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--msg-font-color, #1C1815);
+  width: 100%;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}

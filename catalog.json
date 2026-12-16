@@ -1,6 +1,6 @@
 {
-  "version": "1.3.0",
-  "updatedAt": "2026-12-02",
+  "version": "1.4.0",
+  "updatedAt": "2026-12-16",
   "repository": "https://github.com/Milkyponi/ky-poni-themes",
   "themes": [
     {
@@ -11,7 +11,12 @@
       "previewColor": "#D03D3D",
       "installed": true,
       "isBuiltIn": true,
-      "tags": ["JRPG", "Comic", "Persona", "All-Out Attack"],
+      "tags": [
+        "JRPG",
+        "Comic",
+        "Persona",
+        "All-Out Attack"
+      ],
       "presets": {
         "fontFamily": "OptimaNova",
         "fontSize": 16,
@@ -33,7 +38,11 @@
       "previewColor": "#2563EB",
       "installed": true,
       "isBuiltIn": true,
-      "tags": ["Minimal", "Glassmorphism", "Clean"],
+      "tags": [
+        "Minimal",
+        "Glassmorphism",
+        "Clean"
+      ],
       "presets": {
         "fontFamily": "Inter",
         "fontSize": 16,
@@ -54,7 +63,12 @@
       "author": "Milkyponi",
       "previewColor": "#FFFFFF",
       "downloadUrl": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/dist/undertale.zip",
-      "tags": ["8-Bit", "Pixel Art", "Retro RPG", "Monochrome"],
+      "tags": [
+        "8-Bit",
+        "Pixel Art",
+        "Retro RPG",
+        "Monochrome"
+      ],
       "presets": {
         "fontFamily": "VT323",
         "fontSize": 20,
@@ -75,7 +89,12 @@
       "author": "Milkyponi",
       "previewColor": "#FFE600",
       "downloadUrl": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/dist/cyberpunk2077.zip",
-      "tags": ["Cyberpunk", "Neon HUD", "Sci-Fi", "Glitch"],
+      "tags": [
+        "Cyberpunk",
+        "Neon HUD",
+        "Sci-Fi",
+        "Glitch"
+      ],
       "presets": {
         "fontFamily": "Chakra Petch",
         "fontSize": 17,
@@ -97,7 +116,12 @@
       "previewColor": "#298ABD",
       "downloadUrl": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/dist/aceattorney.zip",
       "previewImage": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/previews/aceattorney.png",
-      "tags": ["Visual Novel", "Courtroom", "Asset-First", "Serif"],
+      "tags": [
+        "Visual Novel",
+        "Courtroom",
+        "Asset-First",
+        "Serif"
+      ],
       "presets": {
         "fontFamily": "P052",
         "fontSize": 16,
@@ -119,7 +143,12 @@
       "previewColor": "#F57D0D",
       "downloadUrl": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/dist/amongus.zip",
       "previewImage": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/previews/amongus.png",
-      "tags": ["Among Us", "Party Game", "16 Colors", "Asset-First"],
+      "tags": [
+        "Among Us",
+        "Party Game",
+        "16 Colors",
+        "Asset-First"
+      ],
       "presets": {
         "fontFamily": "Liberation Sans",
         "fontSize": 16,
@@ -141,7 +170,12 @@
       "previewColor": "#FBB016",
       "downloadUrl": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/dist/persona4golden.zip",
       "previewImage": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/previews/persona4golden.png",
-      "tags": ["JRPG", "Persona", "Asset-First", "Serif"],
+      "tags": [
+        "JRPG",
+        "Persona",
+        "Asset-First",
+        "Serif"
+      ],
       "presets": {
         "fontFamily": "Noto Serif",
         "fontSize": 16,
@@ -152,6 +186,34 @@
         {
           "name": "Noto Serif",
           "label": "Noto Serif (Persona 4 Golden)"
+        }
+      ]
+    },
+    {
+      "id": "hades",
+      "name": "Hades Underworld",
+      "shortCode": "HD",
+      "version": "1.0.0",
+      "author": "Milkyponi",
+      "previewColor": "#C87A52",
+      "downloadUrl": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/dist/hades.zip",
+      "previewImage": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/previews/hades.png",
+      "tags": [
+        "Roguelike",
+        "Hades",
+        "Asset-First",
+        "Underworld"
+      ],
+      "presets": {
+        "fontFamily": "Alegreya Sans",
+        "fontSize": 16,
+        "textColor": "#1C1815",
+        "recommendedLayout": "vertical"
+      },
+      "fonts": [
+        {
+          "name": "Alegreya Sans",
+          "label": "Alegreya Sans (Official Hades Dialogue)"
         }
       ]
     }

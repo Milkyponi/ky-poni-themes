@@ -1,0 +1,23 @@
+{
+  "id": "hades",
+  "name": "Hades Underworld",
+  "shortCode": "HD",
+  "version": "1.0.0",
+  "author": "Milkyponi",
+  "previewColor": "#C87A52",
+  "downloadUrl": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/dist/hades.zip",
+  "previewImage": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/previews/hades.png",
+  "tags": ["Roguelike", "Hades", "Asset-First", "Underworld"],
+  "presets": {
+    "fontFamily": "Alegreya Sans",
+    "fontSize": 16,
+    "textColor": "#1C1815",
+    "recommendedLayout": "vertical"
+  },
+  "fonts": [
+    {
+      "name": "Alegreya Sans",
+      "label": "Alegreya Sans (Official Hades Dialogue)"
+    }
+  ]
+}
