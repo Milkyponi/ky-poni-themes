@@ -1,10 +1,11 @@
 {
-  "version": "1.4.0",
-  "updatedAt": "2026-12-16",
+  "version": "1.4.1",
+  "updatedAt": "2026-12-29",
   "repository": "https://github.com/Milkyponi/ky-poni-themes",
   "themes": [
     {
       "id": "persona5",
+      "previewImage": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/previews/persona5.png",
       "name": "Persona 5 Phantom",
       "version": "1.0.0",
       "author": "Milkyponi",
@@ -31,7 +32,29 @@
       ]
     },
     {
+      "id": "persona3reload",
+      "name": "Persona 3 Reload",
+      "version": "1.0.0",
+      "author": "Milky Brain (Fonzy)",
+      "previewColor": "#00D2FF",
+      "previewImage": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/previews/persona3reload.png",
+      "installed": true,
+      "isBuiltIn": true,
+      "tags": ["JRPG", "Persona", "Tartarus", "Agane"],
+      "presets": {
+        "fontFamily": "Agane",
+        "fontSize": 16,
+        "textColor": "#FFFFFF",
+        "nameVariant": "cyan",
+        "recommendedLayout": "vertical"
+      },
+      "fonts": [
+        { "name": "Agane", "label": "Aganè (Official P3R Dialogue)" }
+      ]
+    },
+    {
       "id": "classic",
+      "previewImage": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/previews/classic.png",
       "name": "Clean Modern Minimal",
       "version": "1.0.0",
       "author": "Milkyponi",
@@ -58,6 +81,7 @@
     },
     {
       "id": "undertale",
+      "previewImage": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/previews/undertale.png",
       "name": "Undertale Retro Box",
       "version": "1.0.0",
       "author": "Milkyponi",
@@ -84,6 +108,7 @@
     },
     {
       "id": "cyberpunk2077",
+      "previewImage": "https://raw.githubusercontent.com/Milkyponi/ky-poni-themes/main/previews/cyberpunk2077.png",
       "name": "Cyberpunk 2077 Night City HUD",
       "version": "1.0.0",
       "author": "Milkyponi",

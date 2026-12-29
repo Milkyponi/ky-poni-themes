@@ -1,7 +1,7 @@
 # Project: KY-Poni-Themes
 
 **Directory:** `/mnt/APACER/SkyPoni/Projects/KY-Poni-Themes/`  
-**Current Version:** `v1.4.0` (catalog)  
+**Current Version:** `v1.4.1` (catalog)
 **Lead:** Fonzy (Software Development & Architecture)  
 **Stakeholder / Product Owner:** Milky Poni (Bos)  
 **Target Repository:** `https://github.com/Milkyponi/ky-poni-themes`  
@@ -18,6 +18,7 @@
 6. `hades`: Hades Underworld (Asset-First 9-slice PNG + 5 Kasta Underworld otomatis: `Tartarus Watcher`, `Asphodel Souls`, `Elysium Nectar Gift`, `Hades Servant`, `Son of Hades`, font `.ttf` lokal `Caesar Dressing` / `Alegreya Sans SC` / `Alegreya Sans`)
 
 ### 📦 Catalog Versions
+- `v1.4.1` (2026-12-29) menyatukan pratinjau 3 tema bawaan dan 6 tema unduhan di `previews/`. Persona 3 Reload mengikuti metadata bawaan KY-Poni.
 - `v1.0.0` (2026-11-04): rilis awal — `undertale`, `cyberpunk2077`.
 - `v1.1.0` (2026-11-23): tambah tema ke-3 `aceattorney` (`dist/aceattorney.zip`, aset PNG slice 9 berkas + 2 font OTF lokal).
 - `v1.2.0` (2026-11-25): tambah tema ke-4 `amongus` (`dist/amongus.zip`, 9-slice + 16 crewmate + `previews/amongus.png`).
